@@ -244,7 +244,8 @@ npm run dev
 
 # 📸 Screenshots
 
-> *(Add gameplay screenshots here)*
+> *(Add gameplay screenshots here)*<img width="1879" height="779" alt="Screenshot 2026-07-27 164730" src="https://github.com/user-attachments/assets/b9d17a53-c26e-4e8b-bae7-65b6631128d0" />
+
 
 Example:
 
