@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>VoxelEngine – First‑person Sandbox</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ─── HUD ────────────────────────────────────────────────────── -->
+    <div id="hud">
+      <div id="ammoDisplay">
+        <span class="label">Ammo</span>
+        <span class="ammo-count" id="ammoCount">10 / 10</span>
+        <span class="reload-status" id="reloadStatus"></span>
+      </div>
+    </div>
+
+    <!-- ─── HEARTS UI ────────────────────────────────────────────── -->
+    <div id="heartsContainer"></div>
+
+    <!-- ─── START OVERLAY ────────────────────────────────────────── -->
+    <div id="startOverlay">
+      <div class="overlay-panel glass-panel">
+        <h1>VOXEL ENGINE</h1>
+        <h2>Single Player Sandbox</h2>
+
+        <div class="controls-section">
+          <h3>Controls</h3>
+          <ul>
+            <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> — Move</li>
+            <li>🖱️ Mouse — Look Around</li>
+            <li><kbd>Space</kbd> — Jump</li>
+            <li><kbd>ESC</kbd> — Pause</li>
+            <li><kbd>Left Click</kbd> — Shoot</li>
+            <li><kbd>R</kbd> — Reload</li>
+            <li><kbd>H</kbd> — Lose 1 heart (test)</li>
+            <li><kbd>J</kbd> — Gain 1 heart (test)</li>
+          </ul>
+        </div>
+
+        <p class="instruction">Click <strong>Start Game</strong> to begin.</p>
+
+        <button id="startButton">Start Game</button>
+      </div>
+    </div>
+
+    <!-- ─── PAUSE OVERLAY ─────────────────────────────────────────── -->
+    <div id="pauseOverlay" style="display: none">
+      <div class="overlay-panel glass-panel">
+        <h1>VOXEL ENGINE</h1>
+        <h2>Game Paused</h2>
+
+        <div class="pause-buttons">
+          <button id="resumeButton">Resume</button>
+          <button id="restartButton">Restart</button>
+          <button id="mainMenuButton">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── GAME OVER OVERLAY ────────────────────────────────────── -->
+    <div id="gameOverOverlay" class="hidden">
+      <div class="overlay-panel glass-panel">
+        <h1 style="color: #ff4d4d">GAME OVER</h1>
+        <h2>You were eliminated.</h2>
+        <button id="restartGameButton">Restart Game</button>
+      </div>
+    </div>
+
+    <!-- ─── VICTORY OVERLAY ──────────────────────────────────────── -->
+    <div id="victoryOverlay" class="hidden">
+      <div class="overlay-panel glass-panel">
+        <h1 style="color: #4caf50">YOU WIN!</h1>
+        <h2>Enemy eliminated.</h2>
+        <button id="victoryRestartButton">Play Again</button>
+      </div>
+    </div>
+
+    <!-- ─── MOBILE CONTROLS (hidden by default) ────────────────── -->
+    <div id="mobileControls" style="display: none">
+      <!-- Joystick zone -->
+      <div id="joystickZone"></div>
+
+      <!-- Action buttons -->
+      <button id="fireBtn">🔫</button>
+      <button id="jumpBtn">⬆</button>
+      <button id="pauseBtnMobile">⏸</button>
+    </div>
+
+    <!-- ─── THREE.JS AND CANNON.ES IMPORT MAP ───────────────────── -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/",
+          "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+      }
+    </script>
+
+    <!-- NippleJS (joystick library) -->
+    <script src="https://cdn.jsdelivr.net/npm/nipplejs@0.10.1/dist/nipplejs.min.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
